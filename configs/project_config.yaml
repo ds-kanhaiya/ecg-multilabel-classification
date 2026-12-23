@@ -1,0 +1,42 @@
+
+project:
+  name: "ECG Multilabel Classification"
+  random_seed: 42
+
+dataset:
+  name: "Chapman-Shaoxing ECG Arrhythmia Dataset"
+  sampling_frequency: 500
+  duration_seconds: 10
+  samples_per_record: 5000
+  number_of_leads: 12
+  number_of_diagnosis_labels: 94
+
+  lead_names:
+    - I
+    - II
+    - III
+    - aVR
+    - aVL
+    - aVF
+    - V1
+    - V2
+    - V3
+    - V4
+    - V5
+    - V6
+
+paths:
+  raw_data: "data/raw"
+  repaired_data: "data/repaired"
+  processed_data: "data/processed"
+  models: "models"
+  reports: "reports"
+
+
+split:
+  method: "iterative_multilabel_stratification"
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  random_state: 42
+  preserve_rare_labels: true
